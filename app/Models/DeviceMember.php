@@ -13,4 +13,10 @@ class DeviceMember extends Model
         'device_id',
         'user_id',
     ];
+
+    // デバイス情報とのリレーション
+    public function device()
+    {
+        return $this->belongsTo(Device::class, 'device_id', 'device_id');
+    }
 }

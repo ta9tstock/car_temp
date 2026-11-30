@@ -108,6 +108,17 @@ class PageController extends Controller
             'look_device' => ['required', 'integer'],
         ]);
 
+        // ログインユーザーがこのデバイスに所属しているかチェック
+    $isMember = DeviceMember::where('device_id', $request->look_device)
+        ->where('user_id', Auth::id())
+        ->exists();
+
+    if (!$isMember) {
+        return back()->withErrors([
+            'look_device' => '選択されたデバイスへのアクセス権限がありません。',
+        ]);
+    }
+
         // セッションに選択中のデバイスIDを保存
         session(['look_device' => $request->look_device]);
 
@@ -199,7 +210,11 @@ class PageController extends Controller
 
     public function dselection()
     {
-        return view('pages.dselection');
+        // ログイン中のユーザーが所属するデバイス一覧を取得（deviceテーブルの情報も一緒に取得）
+    $memberDevices = DeviceMember::with('device')
+        ->where('user_id', Auth::id())
+        ->get();
+        return view('pages.dselection', compact('memberDevices'));
     }
 
     public function dtop()
