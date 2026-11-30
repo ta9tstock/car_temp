@@ -2,31 +2,45 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    // テーブル名と主キーの明示
+    protected $table = 'users';
+    protected $primaryKey = 'user_id';
+
+    // 一括保存可能なカラム
+    protected $fillable = [
+        'user_name',
+        'user_email',
+        'user_password',
+    ];
+
+    // 非表示カラム
+    protected $hidden = [
+        'user_password',
+        'remember_token',
+    ];
+
+    // パスワード自動ハッシュ化の設定（Laravel 11）
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'user_password' => 'hashed',
         ];
+    }
+
+    /**
+     * Laravel標準の認証処理（Auth::attemptなど）で
+     * パスワードカラムとして user_password を使うための指定
+     */
+    public function getAuthPasswordName()
+    {
+        return 'user_password';
     }
 }
