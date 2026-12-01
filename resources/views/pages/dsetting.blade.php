@@ -96,6 +96,9 @@
     </form>
 
     <hr>
+    <a href="{{ route('device.notify.setting', ['deviceId' => session('look_device'), 'from' => 'dsetting']) }}">
+        <button type="button">この車の通知詳細設定（時間帯・対象設定）へ</button>
+    </a>
     <p><a href="{{ route('dtop') }}">← デバイスTOPへ戻る</a></p>
 </body>
 </html>

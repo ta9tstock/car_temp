@@ -50,6 +50,18 @@ Route::middleware([CheckAuth::class])->group(function () {
     // ラズパイ操作コマンド登録・状態確認
     Route::post('/dtop/command', [PageController::class, 'sendCommand'])->name('dtop.command');
     Route::get('/dtop/command-status', [PageController::class, 'checkCommandStatus'])->name('dtop.command.status');
+
+    // ユーザー設定画面（名前変更・全体通知・Push購読管理）
+    Route::get('/user-setting', [PageController::class, 'userSetting'])->name('user.setting');
+    Route::post('/user-setting', [PageController::class, 'updateUserSetting'])->name('user.setting.update');
+
+    // Web Push 購読情報の登録・解除 API（ブラウザJSから呼び出し）
+    Route::post('/push/subscribe', [PageController::class, 'subscribePush'])->name('push.subscribe');
+    Route::post('/push/unsubscribe', [PageController::class, 'unsubscribePush'])->name('push.unsubscribe');
+
+    // 車ごとの詳細通知設定画面（レベル2・3）
+    Route::get('/devices/{deviceId}/notify-setting', [PageController::class, 'deviceNotifySetting'])->name('device.notify.setting');
+    Route::post('/devices/{deviceId}/notify-setting', [PageController::class, 'updateDeviceNotifySetting'])->name('device.notify.update');
 });
 
 // ラズパイデータ受信用 API エンドポイント
