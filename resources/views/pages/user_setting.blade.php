@@ -105,7 +105,7 @@
                 return;
             }
 
-            const registration = await navigator.serviceWorker.register("{{ asset('sw.js') }}");
+            const reg = await navigator.serviceWorker.register("{{ asset('sw.js') }}");
             const sub = await reg.pushManager.getSubscription();
 
             if (sub) {
