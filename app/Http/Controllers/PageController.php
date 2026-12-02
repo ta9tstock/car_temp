@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\DeviceMember;
 use App\Models\TempSetting;
@@ -110,15 +111,15 @@ class PageController extends Controller
         ]);
 
         // ログインユーザーがこのデバイスに所属しているかチェック
-    $isMember = DeviceMember::where('device_id', $request->look_device)
-        ->where('user_id', Auth::id())
-        ->exists();
+        $isMember = DeviceMember::where('device_id', $request->look_device)
+            ->where('user_id', Auth::id())
+            ->exists();
 
-    if (!$isMember) {
-        return back()->withErrors([
-            'look_device' => '選択されたデバイスへのアクセス権限がありません。',
-        ]);
-    }
+        if (!$isMember) {
+            return back()->withErrors([
+                'look_device' => '選択されたデバイスへのアクセス権限がありません。',
+            ]);
+        }
 
         // セッションに選択中のデバイスIDを保存
         session(['look_device' => $request->look_device]);
@@ -206,15 +207,141 @@ class PageController extends Controller
     }
 
     // ==================================================
-    // 3. その他画面表示アクション
+    // 3. ユーザー設定・通知設定アクション
+    // ==================================================
+
+    /**
+     * ユーザー設定画面表示 (GET /user-setting)
+     */
+    public function userSetting()
+    {
+        $user = Auth::user();
+
+        // 所属しているデバイス一覧と各デバイスの通知設定をリレーション経由で取得
+        $myDevices = DeviceMember::with('device')
+            ->where('user_id', $user->user_id)
+            ->get();
+
+        return view('pages.user_setting', [
+            'user'        => $user,
+            'myDevices'   => $myDevices,
+            'vapidPubKey' => config('webpush.vapid.public_key'),
+        ]);
+    }
+
+    /**
+     * ユーザー基本設定・全体通知の更新 (POST /user-setting)
+     */
+    public function updateUserSetting(Request $request)
+    {
+        $request->validate([
+            'user_name' => ['required', 'string', 'max:50'],
+        ]);
+
+        $user = Auth::user();
+        $user->user_name = $request->user_name;
+        $user->is_global_notify = $request->has('is_global_notify');
+        $user->save();
+
+        return back()->with('success', 'ユーザー設定を保存しました。');
+    }
+
+    /**
+     * ブラウザの Web Push 購読情報を保存 (POST /push/subscribe)
+     */
+    public function subscribePush(Request $request)
+    {
+        $request->validate([
+            'endpoint'    => 'required|string',
+            'keys.p256dh' => 'required|string',
+            'keys.auth'   => 'required|string',
+        ]);
+
+        Auth::user()->updatePushSubscription(
+            $request->endpoint,
+            $request->input('keys.p256dh'),
+            $request->input('keys.auth'),
+            $request->input('contentEncoding', 'aesgcm')
+        );
+
+        return response()->json(['status' => 'subscribed']);
+    }
+
+    /**
+     * ブラウザの Web Push 購読情報を解除 (POST /push/unsubscribe)
+     */
+    public function unsubscribePush(Request $request)
+    {
+        $request->validate([
+            'endpoint' => 'required|string',
+        ]);
+
+        Auth::user()->deletePushSubscription($request->endpoint);
+
+        return response()->json(['status' => 'unsubscribed']);
+    }
+
+    /**
+     * 車ごとの詳細通知設定画面 (GET /devices/{deviceId}/notify-setting)
+     */
+    public function deviceNotifySetting(Request $request, $deviceId)
+    {
+        $member = DeviceMember::with('device')
+            ->where('device_id', $deviceId)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $device = $member->device;
+
+        // どこから遷移してきたか（dsetting または user_setting）を保持
+        $from = $request->query('from', 'dsetting');
+
+        return view('pages.device_notify_setting', compact('member', 'device', 'from'));
+    }
+
+    /**
+     * 車ごとの詳細通知設定の保存 (POST /devices/{deviceId}/notify-setting)
+     */
+    public function updateDeviceNotifySetting(Request $request, $deviceId)
+    {
+        $request->validate([
+            'notify_target'     => ['required', 'in:all,self'],
+            'notify_start_time' => ['required'],
+            'notify_end_time'   => ['required'],
+            'cooldown_minutes'  => ['required', 'integer', 'min:1', 'max:1440'],
+        ]);
+
+        $member = DeviceMember::where('device_id', $deviceId)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $member->is_notify         = $request->has('is_notify');
+        $member->notify_target     = $request->notify_target;
+        $member->notify_high       = $request->has('notify_high');
+        $member->notify_low        = $request->has('notify_low');
+        $member->notify_start_time = $request->notify_start_time;
+        $member->notify_end_time   = $request->notify_end_time;
+        $member->cooldown_minutes  = (int) $request->cooldown_minutes;
+        $member->save();
+
+        $redirectUrl = $request->input('from') === 'user_setting'
+            ? route('user.setting')
+            : route('dsetting');
+
+        return redirect($redirectUrl)->with('success', '車両の通知設定を保存しました。');
+    }
+
+    // ==================================================
+    // 4. その他画面表示アクション
     // ==================================================
 
     public function dselection()
     {
         // ログイン中のユーザーが所属するデバイス一覧を取得（deviceテーブルの情報も一緒に取得）
-    $memberDevices = DeviceMember::with('device')
-        ->where('user_id', Auth::id())
-        ->get();
+        $memberDevices = DeviceMember::with('device')
+            ->where('user_id', Auth::id())
+            ->get();
+
         return view('pages.dselection', compact('memberDevices'));
     }
 
@@ -234,13 +361,47 @@ class PageController extends Controller
             ->orderBy('created_time', 'desc')
             ->first();
 
-        return view('pages.dtop', compact('deviceId', 'latestTemp'));
+        // 最新の車内温度とチーム全員の快適温度設定（temp_setting）を比較
+        $alertMembers = [];
+        if ($latestTemp && $latestTemp->in_temp !== null) {
+            $currentTemp = (float) $latestTemp->in_temp;
+
+            // 該当デバイスに所属するユーザーID一覧を取得し、各ユーザーの快適温度設定を確認
+            $userIds = DeviceMember::where('device_id', $deviceId)->pluck('user_id');
+            $tempSettings = TempSetting::with('user')
+                ->whereIn('user_id', $userIds)
+                ->get();
+
+            foreach ($tempSettings as $setting) {
+                $userName = $setting->user ? $setting->user->user_name : '不明なユーザー';
+
+                if ($setting->MAX_temp !== null && $currentTemp > (float) $setting->MAX_temp) {
+                    $alertMembers[] = [
+                        'name'  => $userName,
+                        'type'  => 'high',
+                        'limit' => $setting->MAX_temp,
+                    ];
+                } elseif ($setting->MIN_temp !== null && $currentTemp < (float) $setting->MIN_temp) {
+                    $alertMembers[] = [
+                        'name'  => $userName,
+                        'type'  => 'low',
+                        'limit' => $setting->MIN_temp,
+                    ];
+                }
+            }
+        }
+
+        return view('pages.dtop', compact('deviceId', 'latestTemp', 'alertMembers'));
     }
 
     public function dprediction()
     {
         return view('pages.dprediction');
     }
+
+    // ==================================================
+    // 5. ラズパイコマンド制御アクション
+    // ==================================================
 
     /**
      * ラズパイへのコマンド送信予約 (POST: send_command)

@@ -64,6 +64,7 @@
             <li><a href="{{ route('dselection') }}">← デバイス選択へ戻る</a></li>
             <li><a href="{{ route('dprediction') }}">予測画面へ</a></li>
             <li><a href="{{ route('dsetting') }}">設定画面へ</a></li>
+            <li><a href="{{ route('user.setting') }}">ユーザー設定・通知登録</a></li>
         </ul>
     </nav>
 
@@ -78,6 +79,23 @@
     </button>
 
     <br><br>
+    @if(!empty($alertMembers))
+    <div style="background-color: #fee2e2; border: 2px solid #ef4444; color: #991b1b; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <strong>⚠️ 警告：現在 {{ count($alertMembers) }} 名の快適温度を超過しています（車内温度: {{ $latestTemp->in_temp }}℃）</strong>
+        <ul style="margin: 8px 0 0 20px; padding: 0;">
+            @foreach($alertMembers as $alert)
+                <li>
+                    <strong>{{ $alert['name'] }}</strong> さん：
+                    @if($alert['type'] === 'high')
+                        上限設定 <strong>{{ $alert['limit'] }}℃</strong> を超過しています（暑すぎます）
+                    @else
+                        下限設定 <strong>{{ $alert['limit'] }}℃</strong> を下回っています（寒すぎます）
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
     <!-- 温度データの表示 -->
     <h2>最新の測定情報</h2>

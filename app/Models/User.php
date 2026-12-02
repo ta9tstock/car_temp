@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
+    use HasPushSubscriptions;
 
     // テーブル名と主キーの明示
     protected $table = 'users';
@@ -19,6 +21,7 @@ class User extends Authenticatable
         'user_name',
         'user_email',
         'user_password',
+        'is_global_notify',
     ];
 
     // 非表示カラム
@@ -32,6 +35,7 @@ class User extends Authenticatable
     {
         return [
             'user_password' => 'hashed',
+            'is_global_notify' => 'boolean',
         ];
     }
 
