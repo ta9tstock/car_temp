@@ -3,48 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <title>ログイン</title>
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 </head>
 <body>
-    <h1>ログイン</h1>
+    <div class="login_box">
+        <h1>ログイン</h1>
 
-    <!-- エラーメッセージ表示 -->
-    @if ($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+        
 
-    <!-- ログインフォーム -->
-    <form action="{{ route('login') }}" method="POST">
-        @csrf
+        <!-- ログインフォーム -->
+        <form action="{{ route('login') }}" method="POST">
+            @csrf
 
-        <div>
-            <label for="user_email">ユーザーID / メールアドレス:</label><br>
-            <!-- email形式チェックを外し、通常のテキスト入力として受け付けます -->
-            <input type="text" id="user_email" name="user_email" value="{{ old('user_email') }}" required autofocus>
-        </div>
+            <div>
+                <label for="user_email">ユーザーID:</label><br>
+                <!-- email形式チェックを外し、通常のテキスト入力として受け付けます -->
+                <input type="text" id="user_email" name="user_email" value="{{ old('user_email') }}" required autofocus>
+            </div>
 
-        <br>
+            <br>
 
-        <div>
-            <label for="user_password">パスワード:</label><br>
-            <input type="password" id="user_password" name="user_password" required>
-        </div>
+            <div>
+                <label for="user_password">パスワード:</label><br>
+                <input type="password" id="user_password" name="user_password" required>
+            </div>
 
-        <br>
+            <br>
 
-        <button type="submit">ログイン</button>
-    </form>
+            <!-- エラーメッセージ表示 -->
+        @if ($errors->any())
+            <div style="color: red;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li class="error">{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-    <hr>
+            <button type="submit">ログイン</button>
+        </form>
 
-    <p>
-        アカウントをお持ちでない方:
-        <a href="{{ route('create.account') }}">アカウント作成画面へ</a>
-    </p>
+        <hr>
+
+        <p>
+            アカウントをお持ちでない方:
+            <a href="{{ route('create.account') }}">アカウント作成画面へ</a>
+        </p>
+    </div>
 </body>
 </html>

@@ -49,7 +49,7 @@ class PageController extends Controller
         }
 
         return back()->withErrors([
-            'user_email' => 'ユーザーID/メールアドレスまたはパスワードが正しくありません。',
+            'user_email' => 'ユーザーIDまたはパスワードが正しくありません。',
         ])->onlyInput('user_email');
     }
 

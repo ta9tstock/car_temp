@@ -1,0 +1,124 @@
+/*=========================================
+基本構造
+=========================================*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f2f2f2;
+    color: #1A368E;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/*=========================================
+ログイン画面
+=========================================*/
+.login_box {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 45px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* タイトル（ログイン） */
+.login_box h1 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #1A368E;
+}
+
+/* エラーメッセージエリア */
+.login_box > div[style*="color: red"] {
+    color: #FF0000 !important;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login_box ul {
+    list-style: none;
+}
+
+/* フォーム内のラベル */
+.login_box label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #1A368E;
+}
+
+/* 入力欄（テキスト・パスワード） */
+.login_box input[type="text"],
+.login_box input[type="password"] {
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #555555;
+    border-radius: 0;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+}
+
+.login_box input[type="text"]:focus,
+.login_box input[type="password"]:focus {
+    border-color: #1A368E;
+}
+
+/* ログインボタン */
+.login_box button[type="submit"] {
+    width: 100%;
+    height: 40px;
+    background-color: #1A368E;
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+}
+
+.login_box button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+/* 区切り線（デザイン上は不要なため非表示） */
+.login_box hr {
+    display: none;
+}
+
+/* アカウント作成リンクエリア */
+.login_box p {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #666666;
+}
+
+.login_box p a {
+    color: #666666;
+    text-decoration: none;
+}
+
+.login_box p a:hover {
+    text-decoration: underline;
+    color: #1A368E;
+}
+
+.error{
+    text-align: center;
+    color: red;
+    font-size: 12px;
+}
