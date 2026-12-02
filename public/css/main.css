@@ -15,6 +15,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 16px; /* スマホの画面端に余白を確保 */
 }
 
 /*=========================================
@@ -24,7 +25,7 @@ body {
     background-color: #ffffff;
     width: 100%;
     max-width: 400px;
-    padding: 40px 45px;
+    padding: 36px 28px; /* スマホでも窮屈にならない余白 */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
@@ -33,14 +34,14 @@ body {
     text-align: center;
     font-size: 22px;
     font-weight: bold;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
     color: #1A368E;
 }
 
 /* エラーメッセージエリア */
 .login_box > div[style*="color: red"] {
     color: #FF0000 !important;
-    font-size: 12px;
+    font-size: 13px;
     text-align: center;
     margin-bottom: 15px;
 }
@@ -52,7 +53,7 @@ body {
 /* フォーム内のラベル */
 .login_box label {
     display: inline-block;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     margin-bottom: 6px;
     color: #1A368E;
@@ -62,11 +63,11 @@ body {
 .login_box input[type="text"],
 .login_box input[type="password"] {
     width: 100%;
-    height: 36px;
-    padding: 6px 10px;
+    height: 44px; /* タップしやすい高さ */
+    padding: 8px 12px;
     border: 1px solid #555555;
     border-radius: 0;
-    font-size: 14px;
+    font-size: 16px; /* 16px以上にするとスマホの自動拡大を防げる */
     color: #333333;
     outline: none;
 }
@@ -79,11 +80,11 @@ body {
 /* ログインボタン */
 .login_box button[type="submit"] {
     width: 100%;
-    height: 40px;
+    height: 46px; /* タップしやすい高さ */
     background-color: #1A368E;
     color: #ffffff;
     border: none;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
     margin-top: 10px;
@@ -103,22 +104,33 @@ body {
 .login_box p {
     margin-top: 20px;
     text-align: center;
-    font-size: 11px;
+    font-size: 13px;
+    line-height: 1.6;
     color: #666666;
 }
 
 .login_box p a {
     color: #666666;
-    text-decoration: none;
+    text-decoration: underline; /* スマホではリンクだと分かりやすい */
 }
 
 .login_box p a:hover {
-    text-decoration: underline;
     color: #1A368E;
 }
 
-.error{
+.error {
     text-align: center;
     color: red;
-    font-size: 12px;
+    font-size: 13px;
+}
+
+/* 小さいスマホ画面向けの微調整 */
+@media (max-width: 480px) {
+    .login_box {
+        padding: 28px 20px;
+    }
+
+    .login_box h1 {
+        font-size: 20px;
+    }
 }
