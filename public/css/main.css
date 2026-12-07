@@ -146,3 +146,156 @@ body {
         font-size: 20px;
     }
 }
+
+/*=========================================
+デバイス選択画面
+=========================================*/
+
+/* ログイン画面用の body(flex中央寄せ) をリセットして上書き */
+body.dselection_body {
+    display: block;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #1A368E;
+}
+
+/* 上部ヘッダー */
+.app_header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #1A368E;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    height: 68px;
+}
+
+.app_header h1 {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.logout_btn {
+    background-color: #ffffff;
+    color: #1A368E;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.logout_btn:hover {
+    opacity: 0.85;
+}
+
+/* メインコンテナ */
+.dselection_container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 20px;
+}
+
+/* 白いカード枠 */
+.dselection_card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px 20px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.dselection_card h2 {
+    color: #1A368E;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card_desc {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 24px;
+}
+
+/* エラー・空メッセージ */
+.error_box {
+    color: #FF0000;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.error_box ul {
+    list-style: none;
+}
+
+.empty_msg {
+    font-size: 14px;
+    color: #666666;
+    text-align: center;
+    padding: 16px 0;
+}
+
+/* デバイス選択プルダウン */
+.select_wrapper {
+    margin-bottom: 24px;
+}
+
+.select_wrapper select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1A368E;
+    background-color: #ffffff;
+    border: 2px solid #1A368E;
+    border-radius: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.select_wrapper select:focus {
+    box-shadow: 0 0 0 2px rgba(26, 54, 142, 0.2);
+}
+
+/* ボタンエリアと共通ボタン */
+.btn_area {
+    text-align: center;
+}
+
+.primary_btn {
+    background-color: #1A368E;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 12px 48px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.primary_btn:hover {
+    opacity: 0.85;
+}
+
+/* 下段カード（アカウント・通知設定）の微調整 */
+.settings_card {
+    padding-bottom: 24px;
+}
+
+.settings_card h2 {
+    margin-bottom: 20px;
+}
