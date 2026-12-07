@@ -7,6 +7,18 @@
     padding: 0;
 }
 
+:root {
+  --card_bach: #FFFFFF;
+  --main_color: #1A368E;
+  --grey: #666666;
+  --bach: #EFF6F9;
+  --red: #FF0000;
+  --card_text_red: #991B1B;
+  --card_red: #FFD9D9;
+  --text_black: #000000;
+}
+
+
 body {
     background-color: #f2f2f2;
     color: #1A368E;
