@@ -67,7 +67,7 @@
             <h2>アカウント・通知設定</h2>
             <div class="btn_area">
                 {{-- ※設定画面のルートが決まったら href="{{ route('...') }}" に変更してください --}}
-                <a href="#" class="primary_btn">設定へ</a>
+                <a href="user-setting" class="primary_btn">設定へ</a>
             </div>
         </section>
 
