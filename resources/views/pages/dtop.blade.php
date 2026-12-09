@@ -69,8 +69,8 @@
         <!-- サブナビゲーションバー（予測・設定への導線） -->
         <nav class="sub_nav_bar">
             <a href="{{ route('dprediction') }}">温度予測</a>
-            <a href="{{ route('dsetting') }}">デバイス設定</a>
-            <a href="{{ route('user.setting') }}">通知・ユーザー設定</a>
+            <a href="{{ route('dsetting') }}">快適温度設定</a>
+            <a href="{{ route('user.setting') }}">通知設定</a>
         </nav>
     </div>
 

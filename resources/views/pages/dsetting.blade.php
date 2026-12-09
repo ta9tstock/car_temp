@@ -5,7 +5,7 @@
     <title>設定画面</title>
 </head>
 <body>
-    <h1>設定画面 (dsetting)</h1>
+    <h1>快適温度設定 (dsetting)</h1>
     <p><strong>選択中デバイス ID:</strong> {{ $deviceId }}</p>
 
     <!-- エラー表示 -->

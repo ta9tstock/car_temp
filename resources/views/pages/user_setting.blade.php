@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>ユーザー設定</title>
+    <title>通知設定</title>
     <style>
         body { font-family: sans-serif; max-width: 650px; margin: 20px auto; padding: 0 15px; color: #333; }
         .card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; background: #fff; }
@@ -18,7 +18,7 @@
     </style>
 </head>
 <body>
-    <h2>ユーザー設定</h2>
+    <h2>通知設定</h2>
 
     @if(session('success'))
         <div class="alert-success">{{ session('success') }}</div>
@@ -78,7 +78,7 @@
         @endforelse
     </div>
 
-    <p><a href="{{ url('/dselection') }}">← デバイス選択画面へ戻る</a></p>
+    <p><a href="{{ route('dtop') }}">← デバイスTOPへ戻る</a></p>
 
     <script>
         const vapidPublicKey = "{{ $vapidPubKey }}";
