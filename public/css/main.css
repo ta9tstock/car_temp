@@ -509,3 +509,343 @@ body.dtop_body {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/*=========================================
+dsetting（コンパクト一覧 ＆ 共通モーダルパーツ）
+=========================================*/
+
+.sub_nav_bar a.active {
+    border-bottom: 2px solid #1A368E;
+    padding-bottom: 4px;
+}
+
+.success_banner {
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.setting_section_card {
+    margin-bottom: 20px;
+    padding-bottom: 24px;
+}
+
+/* カード見出し＋新規追加ボタン横並び */
+.card_title_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.add_trigger_btn {
+    background-color: #1A368E;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.add_trigger_btn:hover {
+    opacity: 0.85;
+}
+
+/* コンパクト一覧行 */
+.compact_setting_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.compact_setting_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    background-color: #fafafa;
+    gap: 12px;
+}
+
+.compact_member_info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.member_name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #1A368E;
+}
+
+.member_id_tag {
+    font-size: 12px;
+    font-weight: normal;
+    color: #666666;
+    margin-left: 6px;
+}
+
+.temp_range_display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.temp_badge {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.temp_badge_max {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.temp_badge_min {
+    background-color: #e0f2fe;
+    color: #075985;
+}
+
+.edit_trigger_btn {
+    background-color: #ffffff;
+    color: #1A368E;
+    border: 1.5px solid #1A368E;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+
+.edit_trigger_btn:hover {
+    background-color: #f0f4ff;
+}
+
+/* フォーム入力パーツ */
+.temp_input_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.temp_input_box label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.unit_input_wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.unit_input_wrap input[type="number"] {
+    width: 100%;
+    height: 44px;
+    padding: 6px 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+    background-color: #ffffff;
+    border: 1.5px solid #9ca3af;
+    border-radius: 8px;
+    text-align: center;
+    outline: none;
+}
+
+.unit_input_wrap input[type="number"]:focus {
+    border-color: #1A368E;
+}
+
+.unit_input_wrap span {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.form_block {
+    margin-bottom: 18px;
+}
+
+.form_block_label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.setting_select {
+    margin-bottom: 0;
+}
+
+.setting_select select {
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.outline_nav_btn {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    color: #1A368E;
+    border: 2px solid #1A368E;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.outline_nav_btn:hover {
+    background-color: #f0f4ff;
+}
+
+.danger_outline_btn {
+    background-color: #ffffff;
+    color: #dc2626;
+    border: 1.5px solid #dc2626;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.danger_outline_btn:hover {
+    background-color: #fee2e2;
+}
+
+/*=========================================
+共通モーダルウィンドウパーツ
+=========================================*/
+.modal_overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal_overlay.active {
+    display: flex;
+}
+
+.modal_box {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    padding: 22px 24px 26px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: modalFadeIn 0.18s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal_header h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1A368E;
+    margin: 0;
+}
+
+.modal_close_btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #666666;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.modal_close_btn:hover {
+    color: #000000;
+}
+
+.modal_target_user {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333333;
+    background-color: #f4f5f7;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.modal_footer_actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal_submit_btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.modal_cancel_btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal_cancel_btn:hover {
+    background-color: #e5e7eb;
+}
+
+.modal_danger_zone {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
