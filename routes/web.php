@@ -10,12 +10,12 @@ use App\Http\Controllers\CommandApiController;
 // 未ログインアクセス可能画面
 // ----------------------------------------------
 
-// トップページ
+// トップページ（ログイン状態に応じて自動振り分け）
 Route::get('/', function () {
     if (\Illuminate\Support\Facades\Auth::check()) {
         return to_route('dselection');
     }
-    return view('welcome');
+    return to_route('login');
 })->name('home');
 
 // テスト用サブページ
