@@ -12,6 +12,9 @@ use App\Http\Controllers\CommandApiController;
 
 // トップページ
 Route::get('/', function () {
+    if (\Illuminate\Support\Facades\Auth::check()) {
+        return to_route('dselection');
+    }
     return view('welcome');
 })->name('home');
 
@@ -31,7 +34,6 @@ Route::post('/logout', [PageController::class, 'logout'])->name('logout');
 
 // ログイン必須画面
 Route::middleware([CheckAuth::class])->group(function () {
-    Route::redirect('/', '/dselection');
 
     // デバイス選択 (POST: look_device)
     Route::post('/select-device', [PageController::class, 'selectDevice'])->name('select.device');
